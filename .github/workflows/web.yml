@@ -4,11 +4,12 @@
 #  - ručně tlačítkem „Run workflow“
 name: Web
 
+# ZATÍM VYPNUTO: web se ladí. Při spuštění ostrého provozu se odkomentují řádky „push“ a „schedule“.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "17 * * * *"
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
