@@ -1,4 +1,4 @@
-// Přepínač barevného vydání + náhradní obrázek, když se fotka článku nenačte.
+// Přepínač barevného vydání, aktuální měsíc a rok na obálce, náhradní obrázek místo nenačtené fotky článku.
 (function () {
   var html = document.documentElement;
   var tlacitka = document.querySelectorAll("[data-vydani-volba]");
@@ -19,6 +19,19 @@
     });
   });
   oznac();
+
+  // Měsíc, rok a číslo vydání podle dnešního data (pražský čas), aby obálka nikdy nezastarala.
+  try {
+    var ted = new Date();
+    var volby = function (o) { o.timeZone = "Europe/Prague"; return new Intl.DateTimeFormat("cs-CZ", o).format(ted); };
+    var mesic = volby({ month: "long" });
+    var rok = volby({ year: "numeric" });
+    var cislo = volby({ month: "numeric" }).replace(/\D/g, "");
+    var text = mesic.charAt(0).toUpperCase() + mesic.slice(1) + " " + rok;
+    document.querySelectorAll("[data-mesic-rok]").forEach(function (el) { el.textContent = text; });
+    document.querySelectorAll("[data-cislo]").forEach(function (el) { el.textContent = cislo; });
+    document.querySelectorAll("[data-rok]").forEach(function (el) { el.textContent = rok; });
+  } catch (e) {}
 
   function bezObrazku(img) {
     var obal = img.closest(".obr");

@@ -24,6 +24,7 @@ const PRAHA = "Europe/Prague";
 const fDatum = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "long", year: "numeric", timeZone: PRAHA });
 const fMesic = new Intl.DateTimeFormat("cs-CZ", { month: "long", timeZone: PRAHA });
 const fRok = new Intl.DateTimeFormat("cs-CZ", { year: "numeric", timeZone: PRAHA });
+const fCislo = new Intl.DateTimeFormat("cs-CZ", { month: "numeric", timeZone: PRAHA });
 const fDen = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", timeZone: PRAHA });
 const fDenTydne = new Intl.DateTimeFormat("cs-CZ", { weekday: "long", timeZone: PRAHA });
 const fCas = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: PRAHA });
@@ -33,7 +34,7 @@ const dveCifry = (n) => String(n).padStart(2, "0");
 const typo = (s) => e(s).replace(/(^|\s)([ksvzaiouKSVZAIOU])\s/g, "$1$2&nbsp;");
 
 function zahlavi(ctx, rubrika) {
-  return `<p class="zahlavi"><span>Luděk Staněk</span><span>${e(ctx.vydaniText)}</span><span class="zahlavi__rubrika">${e(rubrika)}</span></p>`;
+  return `<p class="zahlavi"><span>Luděk Staněk</span><span data-mesic-rok>${e(ctx.vydaniText)}</span><span class="zahlavi__rubrika">${e(rubrika)}</span></p>`;
 }
 
 function nadpis(velky, maly) {
@@ -52,6 +53,7 @@ function obrazekClanku(c, lazy = true) {
 
 function obalka(ctx) {
   const { cfg, clanky } = ctx;
+  const o = cfg.obalka;
   const posledni = clanky[0];
   const titulky = cfg.projekty
     .filter((p) => p.titulek)
@@ -59,7 +61,7 @@ function obalka(ctx) {
       const jeSubstack = posledni && p.odkazy?.[0]?.url?.startsWith(cfg.substack.adresa);
       return jeSubstack
         ? { rubrika: "Nově na Substacku", text: posledni.nazev.replace(/[.\s]+$/, ""), url: posledni.url, dlouhy: true }
-        : { rubrika: p.rubrika, text: p.titulek, url: p.odkazy?.[0]?.url };
+        : { rubrika: p.rubrika, text: p.titulek, pod: p.podtitulek, url: p.odkazy?.[0]?.url };
     });
   const pul = Math.ceil(titulky.length / 2);
   const sloupec = (polozky, od, trida) =>
@@ -68,39 +70,43 @@ function obalka(ctx) {
         (t, i) =>
           `<li class="titulka titulka--${od + i + 1}${t.dlouhy ? " titulka--dlouha" : ""}">${a(
             t.url,
-            `<span class="stitek">${e(t.rubrika)}</span><span class="titulka__text">${typo(t.text)}</span>`
+            `<span class="titulka__rubrika">${e(t.rubrika)}</span><span class="titulka__text">${typo(t.text)}</span>${
+              t.pod ? `<span class="titulka__pod">${typo(t.pod)}</span>` : ""
+            }`
           )}</li>`
       )
       .join("")}</ul>`;
 
-  const hvezda = (cfg.obalka.hvezda || []).slice(0, 3);
-  const portret = cfg.obalka.fotka
-    ? `<img class="portret__foto" src="${e(cfg.obalka.fotka)}" alt="Luděk Staněk">`
-    : `<svg class="portret__silueta" viewBox="0 0 400 500" role="img" aria-label="Dočasná silueta místo fotky">
-        <defs><pattern id="rastr" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="5" cy="5" r="3.6"/></pattern></defs>
-        <g class="silueta__plna"><ellipse cx="200" cy="168" rx="86" ry="108"/><path d="M28 500c0-118 62-176 172-176s172 58 172 176z"/><rect x="164" y="250" width="72" height="96" rx="30"/></g>
-        <g class="silueta__rastr" fill="url(#rastr)"><ellipse cx="226" cy="168" rx="86" ry="108"/><path d="M90 500c0-118 62-176 172-176s110 58 110 176z"/></g>
+  const kolecko = (o.kolecko || []).slice(0, 3);
+  const portret = o.fotka
+    ? `<img class="portret__foto" src="${e(o.fotka)}" alt="Luděk Staněk">`
+    : `<svg class="portret__silueta" viewBox="0 0 400 660" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Dočasná silueta místo fotky">
+        <defs><pattern id="rastr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="4.5" cy="4.5" r="3.2"/></pattern></defs>
+        <g class="silueta__plna"><ellipse cx="200" cy="118" rx="70" ry="88"/><rect x="168" y="180" width="64" height="96" rx="26"/><path d="M22 660V372c0-70 50-112 178-112s178 42 178 112v288z"/></g>
+        <g fill="url(#rastr)"><ellipse cx="222" cy="118" rx="70" ry="88"/><path d="M110 660V372c0-70 40-112 150-112s118 42 118 112v288z"/></g>
       </svg>
       <span class="portret__cedulka">Místo pro fotku</span>`;
+  const trida = o.fotka ? (o.fotkaVyriznuta === false ? " obal--foto obal--celofoto" : " obal--foto") : "";
+  const plus = cfg.site.map((s) => a(s.url, e(s.nazev))).join("");
 
-  return `<header class="obalka" id="obalka">
-  <div class="obalka__list">
-    <p class="linka"><span>ludekstanek.com</span><span>${e(ctx.vydaniText)}</span><span>Ročník ${e(ctx.rok)}</span><span>Cena 0 Kč</span></p>
-    <h1 class="titul"><span class="titul__jmeno">Luděk</span> <span class="titul__prijmeni">Staněk</span></h1>
-    <div class="scena">
+  return `<header class="pult" id="obalka">
+  <div class="obal-ram">
+    <div class="obal${trida}">
+      ${o.pruh ? `<p class="obal__pruh">${typo(o.pruh)}</p>` : ""}
+      <p class="obal__nad"><span class="obal__jmeno" aria-hidden="true">Luděk</span><span class="obal__udaje"><span data-mesic-rok>${e(ctx.vydaniText)}</span> · č. <span data-cislo>${e(ctx.cislo)}</span> · 0 Kč</span></p>
+      <h1 class="titul"><span class="jen-ctecka">Luděk </span>Staněk</h1>
+      <span class="portret__slunce"></span>
+      <div class="portret">${portret}</div>
       ${sloupec(titulky.slice(0, pul), 0, "titulky--vlevo")}
-      <div class="portret">
-        <span class="portret__slunce"></span>
-        ${portret}
-        ${hvezda.length ? `<a class="hvezda" href="#clanky"><span>${hvezda.map(e).join("<br>")}</span></a>` : ""}
-      </div>
       ${sloupec(titulky.slice(pul), pul, "titulky--vpravo")}
-    </div>
-    <div class="obalka__pata">
+      ${kolecko.length ? `<a class="kolecko" href="#clanky"><span>${kolecko.map(e).join("<br>")}</span></a>` : ""}
       <div class="carovy-kod" aria-hidden="true"><span class="carovy-kod__cary"></span><span class="carovy-kod__text">ludekstanek.com</span></div>
-      <p class="obalka__podtitul">${typo(cfg.obalka.podtitul || "")}</p>
-      <a class="listuj" href="#${e(ctx.dalsiBlok || "tiraz")}">Otočte list <span aria-hidden="true">↓</span></a>
+      <p class="obal__spodek"><strong>Plus!</strong>${plus}</p>
     </div>
+  </div>
+  <div class="pult__popisek">
+    <p class="pult__podtitul">${typo(o.podtitul || "")}</p>
+    <a class="listuj" href="#${e(ctx.dalsiBlok || "tiraz")}">Otočte list <span aria-hidden="true">↓</span></a>
   </div>
 </header>`;
 }
@@ -239,6 +245,7 @@ export function stranka({ cfg, substack, ted = new Date() }) {
     ted,
     clanky: substack.clanky.slice(0, cfg.substack.pocetClanku || 7),
     rok: fRok.format(ted),
+    cislo: fCislo.format(ted).replace(/\D/g, ""),
     vydaniText: `${mesic[0].toUpperCase()}${mesic.slice(1)} ${fRok.format(ted)}`,
   };
   const rozlozeni = cfg.rozlozeni.filter((b) => BLOKY[b]);
@@ -290,7 +297,7 @@ ${telo}
         )
         .join("")}</div>
     </div>
-    <p class="tiraz__copy">© ${e(ctx.rok)} Luděk Staněk</p>
+    <p class="tiraz__copy">© <span data-rok>${e(ctx.rok)}</span> Luděk Staněk</p>
   </div>
 </footer>
 <script src="web.js" defer></script>

@@ -35,13 +35,18 @@ export default {
   ],
 
   // TITULNÍ STRANA
+  // Měsíc, rok a číslo vydání se na obálce mění samy podle aktuálního data.
   obalka: {
-    // Cesta k fotce, např. "obrazky/ludek.jpg" (soubor nahrajte do složky web/obrazky).
-    // Nejlépe portrét na výšku, klidně s vyříznutým pozadím (PNG).
+    // Cesta k fotce, např. "obrazky/ludek.png" (soubor nahrajte do složky web/obrazky).
+    // Nejlépe postava od pasu nahoru na výšku, s vyříznutým pozadím (PNG): hlava pak překryje titul.
     // Prázdné "" = dočasná silueta.
     fotka: "",
-    podtitul: "Komik, komentátor a moderátor",
-    hvezda: ["Nové", "čtení", "uvnitř"], // text ve žluté hvězdě, max. 3 krátké řádky
+    // true  = fotka má vyříznuté pozadí (průhledné PNG)
+    // false = běžná fotka; roztáhne se přes celou obálku
+    fotkaVyriznuta: true,
+    pruh: "Satira · Stand-up · Podcast · Čtení · Všechno na jedné adrese", // pruh úplně nahoře
+    kolecko: ["Nové", "čtení", "uvnitř"], // text v kolečku, max. 3 krátké řádky
+    podtitul: "Komik, komentátor a moderátor", // drobný text pod obálkou
   },
 
   // SUBSTACK. Články se odtud načítají automaticky, každou hodinu.
@@ -51,13 +56,15 @@ export default {
   },
 
   // PROJEKTY. Rozcestník. Pořadí tady = pořadí na webu.
-  //   titulek – krátký text na titulní stranu (když chybí, na obálce projekt není)
+  //   titulek    – velký text na titulní stranu (když chybí, na obálce projekt není)
+  //   podtitulek – drobná věta pod ním
   //   odkazy  – tlačítka; první je hlavní
   projekty: [
     {
       nazev: "Události Luďka Staňka",
       rubrika: "Satira",
       titulek: "Události Luďka Staňka",
+      podtitulek: "Satira o všem, co se v politice stalo. A hlavně nemělo.",
       popis:
         "Satirický pohled na aktuální politické a společenské dění. Celé díly na YouTube, bonusy a členství na herohero a Forendors.",
       odkazy: [
@@ -70,7 +77,8 @@ export default {
     {
       nazev: "Živé show",
       rubrika: "Naživo",
-      titulek: "Naživo! Show a stand-up",
+      titulek: "Naživo!",
+      podtitulek: "Show a stand-up. Termíny a vstupenky uvnitř.",
       popis: "Večery, kde se nedá nic vystřihnout. Termíny a vstupenky najdete níž.",
       odkazy: [{ text: "Termíny", url: "#show" }],
     },
@@ -78,6 +86,7 @@ export default {
       nazev: "Čermák Staněk Comedy Podcast",
       rubrika: "Podcast",
       titulek: "Čermák Staněk Comedy Podcast",
+      podtitulek: "Díly navíc jen na Patreonu.",
       popis:
         "Podcast Miloše Čermáka a Luďka Staňka. Na Patreonu díly navíc, které jinde nejsou, a záznamy živých nahrávání.",
       odkazy: [{ text: "Patreon", url: "https://www.patreon.com/CermakStanekComedy" }],
