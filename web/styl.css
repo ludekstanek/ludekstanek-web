@@ -32,6 +32,7 @@
   --silueta: #0b144f;     /* dočasná silueta */
   --pult: #0a0f33;        /* plocha kolem obálky */
   --pult-ink: #ffffff;
+  --na-titulu: var(--obal); /* text na ploše v barvě titulu (kolečko, štítek) */
   --plus: #ff3b7f;        /* slovo PLUS! ve spodním pruhu */
   --papir: #f3f3ee;       /* vnitřní strany */
   --ink: #12120f;         /* text */
@@ -50,7 +51,7 @@
   color-scheme: light;
 }
 :root[data-vydani="studio"] {
-  --obal: #dbdbd7; --titul: #e3002b; --obal-ink: #12120f; --slunce: #ffffff; --silueta: #b7b7b2; --pult: #12120f; --pult-ink: #f3f3ee; --plus: #ff4d5e;
+  --obal: #4d5055; --titul: #ffd60a; --na-titulu: #1b1c1e; --obal-ink: #ffffff; --slunce: #6f7277; --silueta: #2b2d30; --pult: #17181a; --pult-ink: #f3f3ee; --plus: #e3002b;
   --papir: #f3f3ee; --ink: #12120f; --tlumena: #55554e; --akcent: #e3002b; --na-akcentu: #ffffff; --odkaz: #c20025;
   color-scheme: light;
 }
@@ -104,15 +105,21 @@ h2, h3 { text-wrap: balance; }
 .silueta__plna { fill: var(--silueta); }
 #rastr circle { fill: var(--obal); opacity: .3; }
 .portret__cedulka { position: absolute; left: 50%; top: 46%; transform: translateX(-50%) rotate(-4deg); white-space: nowrap;
-  background: var(--titul); color: var(--obal); padding: .9cqi 1.6cqi; font-stretch: 115%; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 1.7cqi; }
+  background: var(--titul); color: var(--na-titulu); padding: .9cqi 1.6cqi; font-stretch: 115%; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 1.7cqi; }
 /* Fotka přes celou obálku (nevyříznutá): leží pod titulem a texty dostanou stín kvůli čitelnosti */
 .obal--celofoto .portret { inset: 0; z-index: 0; }
 .obal--celofoto .portret__foto { object-fit: cover; object-position: center top; }
 .obal--foto .titulky, .obal--celofoto .obal__nad { text-shadow: 0 0 1.4cqi rgb(0 0 0 / .45); }
-/* Světlá vydání s fotkou: černý text by na tmavém obleku zanikl, proto dostane podklad v barvě obálky jako zvýrazňovač */
-:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulky { text-shadow: none; }
-:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulka span > span { background: var(--obal); padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulka--dlouha .titulka__rubrika > span { background: none; padding: 0; }
+/* Žluté vydání s fotkou: černý text by na tmavém obleku zanikl, proto dostane žlutý podklad jako zvýrazňovač */
+:root[data-vydani="zluta"] .obal--foto .titulky { text-shadow: none; }
+:root[data-vydani="zluta"] .obal--foto .titulka span > span { background: var(--obal); padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:root[data-vydani="zluta"] .obal--foto .titulka--dlouha .titulka__rubrika > span { background: none; padding: 0; }
+/* Vydání Studio: ateliérové šedé pozadí s měkkým světlem za postavou a elegantní patkové písmo v hlavních titulcích */
+:root[data-vydani="studio"] .obal { background: radial-gradient(ellipse 80% 62% at 50% 36%, #666a6f 0%, #4d5055 58%, #393b3f 100%); }
+:root[data-vydani="studio"] .titulka--1 .titulka__text { font-family: var(--f-titul); font-variation-settings: "opsz" 16; font-stretch: 100%; font-weight: 750; font-size: 5cqi; line-height: 1.06; letter-spacing: .01em; }
+:root[data-vydani="studio"] .titulka--3 .titulka__text { font-family: var(--f-titul); font-variation-settings: "opsz" 24; font-stretch: 100%; font-weight: 800; text-transform: none; font-size: 6.4cqi; line-height: 1; letter-spacing: -.02em; }
+:root[data-vydani="studio"] .titulka--2 .titulka__text { font-size: 11cqi; }
+:root[data-vydani="studio"] .titulka__pod { font-weight: 500; }
 /* Vyříznutá fotka: šířku a polohu určují čísla v nastavení; co přesáhne dolů, schová spodní pruh */
 .obal--vyrez .portret { left: calc(50% + var(--foto-posun, 0cqi)); right: auto; bottom: auto; top: var(--foto-shora, 19cqi); width: var(--foto-sirka, 92cqi); transform: translateX(-50%); }
 .obal--vyrez .portret__foto { position: static; height: auto; }
@@ -129,12 +136,12 @@ h2, h3 { text-wrap: balance; }
 .titulka--2 .titulka__text { font-size: 12.5cqi; color: var(--titul); }
 .titulka--2 .titulka__rubrika { color: inherit; }
 .titulka--3 .titulka__text { font-size: 7.6cqi; }
-.titulka--dlouha .titulka__rubrika { display: inline-block; background: var(--titul); color: var(--obal); padding: .55cqi 1.3cqi; margin-bottom: 1.1cqi; }
+.titulka--dlouha .titulka__rubrika { display: inline-block; background: var(--titul); color: var(--na-titulu); padding: .55cqi 1.3cqi; margin-bottom: 1.1cqi; }
 .titulka--dlouha .titulka__text { font-size: 4.9cqi; line-height: 1.03; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
 .titulka a:hover .titulka__text { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .08em; }
 
 .obal .kolecko { position: absolute; z-index: 4; right: 5cqi; top: 31cqi; width: 17.5cqi; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center;
-  background: var(--titul); color: var(--obal); font-stretch: 66%; font-weight: 900; text-transform: uppercase; font-size: 3.9cqi; line-height: .95; transform: rotate(11deg); transition: transform .25s ease; }
+  background: var(--titul); color: var(--na-titulu); font-stretch: 66%; font-weight: 900; text-transform: uppercase; font-size: 3.9cqi; line-height: .95; transform: rotate(11deg); transition: transform .25s ease; }
 .kolecko:hover { transform: rotate(-5deg) scale(1.07); }
 
 .carovy-kod { position: absolute; z-index: 3; left: 4cqi; bottom: 8.2cqi; background: #fff; color: #111; padding: 1.1cqi 1.3cqi .7cqi; display: grid; gap: .5cqi; }
@@ -251,7 +258,7 @@ h2, h3 { text-wrap: balance; }
 .vzorek { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; }
 .vzorek--modra { background: linear-gradient(90deg, #1b37c9 50%, #ffe21a 50%); }
 .vzorek--zluta { background: linear-gradient(90deg, #ffd60a 50%, #e3002b 50%); }
-.vzorek--studio { background: linear-gradient(90deg, #dbdbd7 50%, #e3002b 50%); }
+.vzorek--studio { background: linear-gradient(90deg, #4d5055 50%, #ffd60a 50%); }
 .vzorek--nocni { background: linear-gradient(90deg, #0e0e10 50%, #ff6a1a 50%); }
 
 /* ── UŽŠÍ OBRAZOVKY ── */

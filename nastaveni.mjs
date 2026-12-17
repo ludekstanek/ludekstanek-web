@@ -21,9 +21,9 @@ export default {
   //   "modra"  – modrá obálka, žlutý titul
   //   "zluta"  – žlutá obálka, červený titul
   //   "nocni"  – černá obálka, oranžový titul
-  //   "studio" – světle šedé ateliérové pozadí, červený titul
+  //   "studio" – šedé ateliérové pozadí, žlutý titul, bílé titulky
   // Návštěvník si může vydání přepnout dole na stránce.
-  vydani: "modra",
+  vydani: "studio",
 
   // ROZLOŽENÍ. Pořadí bloků na stránce odshora dolů.
   // Přeskládání = přehození řádků. Smazaný řádek = blok se nezobrazí.
@@ -46,8 +46,8 @@ export default {
     // false = běžná fotka; roztáhne se přes celou obálku
     fotkaVyriznuta: true,
     // Doladění vyříznuté fotky (čísla jsou procenta šířky obálky):
-    fotkaSirka: 100, // jak je fotka široká; větší číslo = větší postava
-    fotkaShora: 19,  // jak daleko od horního okraje začíná; menší číslo = hlava víc přes titul
+    fotkaSirka: 116, // jak je fotka široká; větší číslo = větší postava
+    fotkaShora: 17,  // jak daleko od horního okraje začíná; menší číslo = hlava víc přes titul
     fotkaPosun: 2,   // posun do stran; záporné číslo = doleva
     kruh: false, // true = barevný kruh za hlavou; false = čistě jednobarevné pozadí
     pruh: "Satira · Stand-up · Podcast · Čtení · Všechno na jedné adrese", // pruh úplně nahoře
