@@ -239,7 +239,7 @@ function inzerce(ctx) {
 
 const BLOKY = { obalka, rozcestnik, clanky, show, inzerce };
 export const NAZVY_BLOKU = Object.keys(BLOKY);
-const VYDANI = { modra: "Modré", zluta: "Žluté", nocni: "Noční", studio: "Studio" };
+const VYDANI = { studio: "Šedé", petrol: "Petrolejové", bordo: "Vínové", modra: "Modré", nocni: "Černé", zluta: "Žluté" };
 
 export function stranka({ cfg, substack, ted = new Date() }) {
   const mesic = fMesic.format(ted);
@@ -281,7 +281,7 @@ export function stranka({ cfg, substack, ted = new Date() }) {
 <link rel="preload" href="fonty/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonty/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styl.css">
-<script>try{var v=localStorage.getItem("vydani");if(v&&/^(${Object.keys(VYDANI).join("|")})$/.test(v))document.documentElement.dataset.vydani=v}catch(e){}</script>
+<script>try{var v=localStorage.getItem("vydani");if(v&&/^(${Object.keys(VYDANI).join("|")})$/.test(v))document.documentElement.dataset.vydani=v;if(localStorage.getItem("foto")==="vetsi")document.documentElement.dataset.foto="vetsi"}catch(e){}</script>
 </head>
 <body>
 <a class="preskocit" href="#${e(rozlozeni[1] || "tiraz")}">Přeskočit na obsah</a>
@@ -293,13 +293,18 @@ ${telo}
       <p>Vydává, píše, moderuje a za všechno může: Luděk Staněk.<br>Články se načítají ze Substacku, naposledy ${e(fCas.format(ted))}.</p>
     </div>
     <div class="prepinac" role="group" aria-label="Barevné vydání">
-      <p class="tiraz__nadpis">Jiné vydání</p>
+      <p class="tiraz__nadpis">Pozadí obálky</p>
       <div class="prepinac__tlacitka">${Object.entries(VYDANI)
         .map(
           ([k, n]) =>
             `<button type="button" class="prepinac__tlacitko" data-vydani-volba="${k}" aria-pressed="${k === vychozi}"><span class="vzorek vzorek--${k}" aria-hidden="true"></span>${n}</button>`
         )
         .join("")}</div>
+      <p class="tiraz__nadpis">Fotka na obálce</p>
+      <div class="prepinac__tlacitka" role="group" aria-label="Velikost fotky">
+        <button type="button" class="prepinac__tlacitko prepinac__tlacitko--text" data-foto-volba="" aria-pressed="true">Menší</button>
+        <button type="button" class="prepinac__tlacitko prepinac__tlacitko--text" data-foto-volba="vetsi" aria-pressed="false">Větší</button>
+      </div>
     </div>
     <p class="tiraz__copy">© <span data-rok>${e(ctx.rok)}</span> Luděk Staněk</p>
   </div>

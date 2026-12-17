@@ -20,6 +20,25 @@
   });
   oznac();
 
+  // Velikost fotky na obálce (pro porovnání dvou variant).
+  var fotoTlacitka = document.querySelectorAll("[data-foto-volba]");
+  function oznacFoto() {
+    fotoTlacitka.forEach(function (t) {
+      t.setAttribute("aria-pressed", String(t.dataset.fotoVolba === (html.dataset.foto || "")));
+    });
+  }
+  fotoTlacitka.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (t.dataset.fotoVolba) html.dataset.foto = t.dataset.fotoVolba;
+      else delete html.dataset.foto;
+      try {
+        localStorage.setItem("foto", t.dataset.fotoVolba);
+      } catch (e) {}
+      oznacFoto();
+    });
+  });
+  oznacFoto();
+
   // Měsíc, rok a číslo vydání podle dnešního data (pražský čas), aby obálka nikdy nezastarala.
   try {
     var ted = new Date();

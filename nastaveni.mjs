@@ -18,10 +18,12 @@ export default {
   },
 
   // BARVY. Která barevná verze („vydání“) se ukáže jako první:
-  //   "modra"  – modrá obálka, žlutý titul
-  //   "zluta"  – žlutá obálka, červený titul
-  //   "nocni"  – černá obálka, oranžový titul
-  //   "studio" – šedé ateliérové pozadí, žlutý titul, bílé titulky
+  //   "studio" – šedé ateliérové pozadí, žlutý titul
+  //   "petrol" – petrolejově modrozelené pozadí, oranžový titul
+  //   "bordo"  – vínové pozadí, zlatý titul
+  //   "modra"  – sytě modré pozadí, žlutý titul
+  //   "nocni"  – černé pozadí, oranžový titul
+  //   "zluta"  – žluté pozadí, červený titul
   // Návštěvník si může vydání přepnout dole na stránce.
   vydani: "studio",
 
