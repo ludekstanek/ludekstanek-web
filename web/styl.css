@@ -49,6 +49,11 @@
   --papir: #f3f3ee; --ink: #12120f; --tlumena: #55554e; --akcent: #e3002b; --na-akcentu: #ffffff; --odkaz: #c20025;
   color-scheme: light;
 }
+:root[data-vydani="studio"] {
+  --obal: #dbdbd7; --titul: #e3002b; --obal-ink: #12120f; --slunce: #ffffff; --silueta: #b7b7b2; --pult: #12120f; --pult-ink: #f3f3ee; --plus: #ff4d5e;
+  --papir: #f3f3ee; --ink: #12120f; --tlumena: #55554e; --akcent: #e3002b; --na-akcentu: #ffffff; --odkaz: #c20025;
+  color-scheme: light;
+}
 :root[data-vydani="nocni"] {
   --obal: #0e0e10; --titul: #ff6a1a; --obal-ink: #f5f2ea; --slunce: #3b2bd6; --silueta: #2c2c33; --pult: #2a2a30; --pult-ink: #f5f2ea; --plus: #d4420a;
   --papir: #18181b; --ink: #f1eee6; --tlumena: #a9a69d; --akcent: #ff6a1a; --na-akcentu: #0e0e10; --odkaz: #ff8a4a;
@@ -104,10 +109,10 @@ h2, h3 { text-wrap: balance; }
 .obal--celofoto .portret { inset: 0; z-index: 0; }
 .obal--celofoto .portret__foto { object-fit: cover; object-position: center top; }
 .obal--foto .titulky, .obal--celofoto .obal__nad { text-shadow: 0 0 1.4cqi rgb(0 0 0 / .45); }
-/* Žluté vydání s fotkou: černý text by na tmavém obleku zanikl, proto dostane žlutý podklad jako zvýrazňovač */
-:root[data-vydani="zluta"] .obal--foto .titulky { text-shadow: none; }
-:root[data-vydani="zluta"] .obal--foto .titulka span > span { background: var(--obal); padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-:root[data-vydani="zluta"] .obal--foto .titulka--dlouha .titulka__rubrika > span { background: none; padding: 0; }
+/* Světlá vydání s fotkou: černý text by na tmavém obleku zanikl, proto dostane podklad v barvě obálky jako zvýrazňovač */
+:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulky { text-shadow: none; }
+:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulka span > span { background: var(--obal); padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:root:is([data-vydani="zluta"], [data-vydani="studio"]) .obal--foto .titulka--dlouha .titulka__rubrika > span { background: none; padding: 0; }
 /* Vyříznutá fotka: šířku a polohu určují čísla v nastavení; co přesáhne dolů, schová spodní pruh */
 .obal--vyrez .portret { left: calc(50% + var(--foto-posun, 0cqi)); right: auto; bottom: auto; top: var(--foto-shora, 19cqi); width: var(--foto-sirka, 92cqi); transform: translateX(-50%); }
 .obal--vyrez .portret__foto { position: static; height: auto; }
@@ -211,9 +216,10 @@ h2, h3 { text-wrap: balance; }
 .strana--show { --podklad: var(--akcent); }
 .strana--show .nadpis__maly { color: var(--obal-ink); }
 :root[data-vydani="zluta"] .strana--show .nadpis__maly { color: var(--obal); }
+:root[data-vydani="studio"] .strana--show .nadpis__maly { color: #12120f; }
 .strana--show .tlacitko--hlavni { color: var(--akcent); }
 .strana--show .tlacitko:hover { background: var(--papir); border-color: var(--papir); color: var(--na-akcentu); }
-:root[data-vydani="zluta"] .strana--show .tlacitko:hover { color: #12120f; }
+:root:is([data-vydani="zluta"], [data-vydani="studio"]) .strana--show .tlacitko:hover { color: #12120f; }
 .show__mrizka { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(24px, 5cqi, 72px); align-items: end; }
 .show__text { font-family: var(--f-titul); font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 2.6cqi, 2rem); line-height: 1.2; max-width: 22ch; margin-top: 3.4cqi; }
 .bez-terminu { display: grid; gap: 18px; justify-items: start; padding: clamp(20px, 3cqi, 36px); border: 2px dashed currentColor; }
@@ -245,6 +251,7 @@ h2, h3 { text-wrap: balance; }
 .vzorek { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; }
 .vzorek--modra { background: linear-gradient(90deg, #1b37c9 50%, #ffe21a 50%); }
 .vzorek--zluta { background: linear-gradient(90deg, #ffd60a 50%, #e3002b 50%); }
+.vzorek--studio { background: linear-gradient(90deg, #dbdbd7 50%, #e3002b 50%); }
 .vzorek--nocni { background: linear-gradient(90deg, #0e0e10 50%, #ff6a1a 50%); }
 
 /* ── UŽŠÍ OBRAZOVKY ── */

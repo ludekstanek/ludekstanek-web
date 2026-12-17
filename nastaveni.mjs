@@ -21,6 +21,7 @@ export default {
   //   "modra"  – modrá obálka, žlutý titul
   //   "zluta"  – žlutá obálka, červený titul
   //   "nocni"  – černá obálka, oranžový titul
+  //   "studio" – světle šedé ateliérové pozadí, červený titul
   // Návštěvník si může vydání přepnout dole na stránce.
   vydani: "modra",
 
@@ -48,6 +49,7 @@ export default {
     fotkaSirka: 100, // jak je fotka široká; větší číslo = větší postava
     fotkaShora: 19,  // jak daleko od horního okraje začíná; menší číslo = hlava víc přes titul
     fotkaPosun: 2,   // posun do stran; záporné číslo = doleva
+    kruh: false, // true = barevný kruh za hlavou; false = čistě jednobarevné pozadí
     pruh: "Satira · Stand-up · Podcast · Čtení · Všechno na jedné adrese", // pruh úplně nahoře
     kolecko: ["Nové", "čtení", "uvnitř"], // text v kolečku, max. 3 krátké řádky
     podtitul: "Komik, komentátor a moderátor", // drobný text pod obálkou

@@ -99,7 +99,7 @@ function obalka(ctx) {
       ${o.pruh ? `<p class="obal__pruh">${typo(o.pruh)}</p>` : ""}
       <p class="obal__nad"><span class="obal__jmeno" aria-hidden="true">Luděk</span><span class="obal__udaje"><span data-mesic-rok>${e(ctx.vydaniText)}</span> · č. <span data-cislo>${e(ctx.cislo)}</span> · 0 Kč</span></p>
       <h1 class="titul"><span class="jen-ctecka">Luděk </span>Staněk</h1>
-      <span class="portret__slunce"></span>
+      ${o.kruh ? '<span class="portret__slunce"></span>' : ""}
       <div class="portret">${portret}</div>
       ${sloupec(titulky.slice(0, pul), 0, "titulky--vlevo")}
       ${sloupec(titulky.slice(pul), pul, "titulky--vpravo")}
@@ -239,7 +239,7 @@ function inzerce(ctx) {
 
 const BLOKY = { obalka, rozcestnik, clanky, show, inzerce };
 export const NAZVY_BLOKU = Object.keys(BLOKY);
-const VYDANI = { modra: "Modré", zluta: "Žluté", nocni: "Noční" };
+const VYDANI = { modra: "Modré", zluta: "Žluté", nocni: "Noční", studio: "Studio" };
 
 export function stranka({ cfg, substack, ted = new Date() }) {
   const mesic = fMesic.format(ted);
