@@ -7,8 +7,9 @@ name: Web
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 * * * *"
+  # Hodinové sestavování je vypnuté, dokud není vyřešené načítání článků ze Substacku.
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,17 +32,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # DOČASNÁ DIAGNOSTIKA: jak Substack odpovídá serverům GitHubu
-      - name: Diagnostika Substacku
-        run: |
-          zkus() { printf '%s | %s | ' "$1" "$2"; curl -sS -m 20 -o /dev/null -w '%{http_code}\n' ${3:+-A "$3"} "$2" || true; }
-          F=https://ludekstanek.substack.com/feed
-          A='https://ludekstanek.substack.com/api/v1/archive?sort=new&limit=3'
-          zkus "curl vychozi" "$F"
-          zkus "vlastni oznaceni" "$F" "ludekstanek.com-web/1.0 (+https://ludekstanek.com)"
-          zkus "curl vychozi" "$A"
-          zkus "vlastni oznaceni" "$A" "ludekstanek.com-web/1.0 (+https://ludekstanek.com)"
-          node -e 'for (const u of process.argv.slice(1)) fetch(u).then(r=>console.log("node vychozi |",u,"|",r.status)).catch(e=>console.log("node chyba",e.message))' "$F" "$A"
       - run: node nastroje/sestav.mjs
       # Dokud není v nastavení úložiště zapnuté zveřejňování stránek, web se jen sestaví a nenasadí (bez chyby).
       - id: stav
