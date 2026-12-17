@@ -20,14 +20,24 @@ function a(url, obsah, trida = "") {
   return `<a${trida ? ` class="${trida}"` : ""} href="${e(href)}"${ven}>${obsah}</a>`;
 }
 
-const PRAHA = "Europe/Prague";
-const fDatum = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "long", year: "numeric", timeZone: PRAHA });
-const fMesic = new Intl.DateTimeFormat("cs-CZ", { month: "long", timeZone: PRAHA });
-const fRok = new Intl.DateTimeFormat("cs-CZ", { year: "numeric", timeZone: PRAHA });
-const fCislo = new Intl.DateTimeFormat("cs-CZ", { month: "numeric", timeZone: PRAHA });
-const fDen = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", timeZone: PRAHA });
-const fDenTydne = new Intl.DateTimeFormat("cs-CZ", { weekday: "long", timeZone: PRAHA });
-const fCas = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: PRAHA });
+// Datum a čas v Praze. České názvy jsou vypsané ručně, aby šablona fungovala stejně v Node i na Cloudflare.
+const MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+const MESICE_2P = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
+const DNY = ["neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"];
+const fCasti = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Europe/Prague", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short", hourCycle: "h23",
+});
+function praha(d) {
+  const p = Object.fromEntries(fCasti.formatToParts(d).map((x) => [x.type, x.value]));
+  return { rok: +p.year, mesic: +p.month, den: +p.day, hod: +p.hour % 24, min: +p.minute, denTydne: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+const fDatum = { format: (d) => { const p = praha(d); return `${p.den}. ${MESICE_2P[p.mesic - 1]} ${p.rok}`; } };
+const fMesic = { format: (d) => MESICE[praha(d).mesic - 1] };
+const fRok = { format: (d) => String(praha(d).rok) };
+const fCislo = { format: (d) => String(praha(d).mesic) };
+const fDen = { format: (d) => { const p = praha(d); return `${p.den}. ${p.mesic}.`; } };
+const fDenTydne = { format: (d) => DNY[praha(d).denTydne] };
+const fCas = { format: (d) => { const p = praha(d); return `${p.den}. ${p.mesic}. ${p.rok} ${dveCifry(p.hod)}:${dveCifry(p.min)}`; } };
 const dveCifry = (n) => String(n).padStart(2, "0");
 
 // Jednořádková spojka nechce zůstat na konci řádku (k, s, v, z, a, i, o, u).
@@ -290,7 +300,7 @@ ${telo}
   <div class="strana__list tiraz__mrizka">
     <div>
       <p class="tiraz__nadpis">Tiráž</p>
-      <p>Vydává, píše, moderuje a za všechno může: Luděk Staněk.<br>Články se načítají ze Substacku, naposledy ${e(fCas.format(ted))}.</p>
+      <p>Vydává, píše, moderuje a za všechno může: Luděk Staněk.<br>Články se načítají ze Substacku${substack.nacteno ? `, naposledy ${e(fCas.format(new Date(substack.nacteno)))}` : ""}.</p>
     </div>
     <div class="prepinac" role="group" aria-label="Barevné vydání">
       <p class="tiraz__nadpis">Pozadí obálky</p>

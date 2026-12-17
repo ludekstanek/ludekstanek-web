@@ -61,7 +61,7 @@ export function zpracujRss(xml, adresaSubstacku) {
 async function stahni(url, ms = 20000) {
   const r = await fetch(url, {
     signal: AbortSignal.timeout(ms),
-    headers: { "user-agent": "Mozilla/5.0 (compatible; rss-reader)", accept: "application/rss+xml, application/xml, text/xml, */*" },
+    headers: { "user-agent": "Mozilla/5.0 (compatible; ludekstanek.com-web/1.0; +https://ludekstanek.com)", accept: "application/rss+xml, application/xml, text/xml, */*" },
   });
   if (!r.ok) throw new Error(`${url} → HTTP ${r.status}`);
   return r.text();
@@ -69,16 +69,16 @@ async function stahni(url, ms = 20000) {
 
 // Vrátí { nazev, popis, clanky, zdroj }.
 // Když Substack neodpoví, zkusí poslední uloženou kopii (zalohy = seznam funkcí, které ji umí vrátit).
-export async function nactiClanky(adresaSubstacku, zalohy = []) {
+export async function nactiClanky(adresaSubstacku, zalohy = [], { pokusu = 3, limit = 20000 } = {}) {
   const feed = adresaSubstacku.replace(/\/+$/, "") + "/feed";
-  for (let pokus = 1; pokus <= 3; pokus++) {
+  for (let pokus = 1; pokus <= pokusu; pokus++) {
     try {
-      const data = zpracujRss(await stahni(feed), adresaSubstacku);
+      const data = zpracujRss(await stahni(feed, limit), adresaSubstacku);
       if (!data.clanky.length) throw new Error("feed neobsahuje žádné články");
-      return { ...data, zdroj: "substack" };
+      return { ...data, zdroj: "substack", nacteno: new Date().toISOString() };
     } catch (e) {
-      console.warn(`Substack, pokus ${pokus}/3: ${e.message}`);
-      if (pokus < 3) await new Promise((r) => setTimeout(r, 2000 * pokus));
+      console.warn(`Substack, pokus ${pokus}/${pokusu}: ${e.message}`);
+      if (pokus < pokusu) await new Promise((r) => setTimeout(r, 2000 * pokus));
     }
   }
   for (const zaloha of zalohy) {

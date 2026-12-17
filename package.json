@@ -1,0 +1,12 @@
+{
+  "name": "ludekstanek-web",
+  "private": true,
+  "scripts": {
+    "nahled": "node nastroje/sestav.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

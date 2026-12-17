@@ -1,0 +1,8 @@
+// Nastavení pro Cloudflare: jak se web jmenuje, který soubor skládá stránku a kde leží statické soubory.
+{
+  "name": "ludekstanek-web",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "assets": { "directory": "./web", "binding": "ASSETS" },
+  "observability": { "enabled": true }
+}
