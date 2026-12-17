@@ -4,12 +4,11 @@
 #  - ručně tlačítkem „Run workflow“
 name: Web
 
-# ZATÍM VYPNUTO: web se ladí. Při spuštění ostrého provozu se odkomentují řádky „push“ a „schedule“.
 on:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   - cron: "17 * * * *"
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,9 +32,24 @@ jobs:
         with:
           node-version: 22
       - run: node nastroje/sestav.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # Dokud není v nastavení úložiště zapnuté zveřejňování stránek, web se jen sestaví a nenasadí (bez chyby).
+      - id: stav
+        name: Je zveřejňování stránek zapnuté?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent; then
+            echo "zapnuto=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "zapnuto=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Zveřejňování stránek zatím není zapnuté (Settings, Pages, Source: GitHub Actions). Web se sestavil, ale nenasadil."
+          fi
+      - if: steps.stav.outputs.zapnuto == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.stav.outputs.zapnuto == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _web
-      - id: deployment
+      - if: steps.stav.outputs.zapnuto == 'true'
+        id: deployment
         uses: actions/deploy-pages@v4
