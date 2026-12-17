@@ -103,7 +103,14 @@ h2, h3 { text-wrap: balance; }
 /* Fotka přes celou obálku (nevyříznutá): leží pod titulem a texty dostanou stín kvůli čitelnosti */
 .obal--celofoto .portret { inset: 0; z-index: 0; }
 .obal--celofoto .portret__foto { object-fit: cover; object-position: center top; }
-.obal--foto .titulky, .obal--celofoto .obal__nad { text-shadow: 0 0 1.6cqi rgb(0 0 0 / .55); }
+.obal--foto .titulky, .obal--celofoto .obal__nad { text-shadow: 0 0 1.4cqi rgb(0 0 0 / .45); }
+/* Žluté vydání s fotkou: černý text by na tmavém obleku zanikl, proto dostane žlutý podklad jako zvýrazňovač */
+:root[data-vydani="zluta"] .obal--foto .titulky { text-shadow: none; }
+:root[data-vydani="zluta"] .obal--foto .titulka span > span { background: var(--obal); padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:root[data-vydani="zluta"] .obal--foto .titulka--dlouha .titulka__rubrika > span { background: none; padding: 0; }
+/* Vyříznutá fotka: šířku a polohu určují čísla v nastavení; co přesáhne dolů, schová spodní pruh */
+.obal--vyrez .portret { left: calc(50% + var(--foto-posun, 0cqi)); right: auto; bottom: auto; top: var(--foto-shora, 19cqi); width: var(--foto-sirka, 92cqi); transform: translateX(-50%); }
+.obal--vyrez .portret__foto { position: static; height: auto; }
 
 .titulky { position: absolute; z-index: 3; display: grid; gap: 4.2cqi; width: 42cqi; }
 .titulky--vlevo { left: 4cqi; top: 32cqi; }

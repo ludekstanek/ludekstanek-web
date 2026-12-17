@@ -40,10 +40,14 @@ export default {
     // Cesta k fotce, např. "obrazky/ludek.png" (soubor nahrajte do složky web/obrazky).
     // Nejlépe postava od pasu nahoru na výšku, s vyříznutým pozadím (PNG): hlava pak překryje titul.
     // Prázdné "" = dočasná silueta.
-    fotka: "",
+    fotka: "obrazky/ludek.webp",
     // true  = fotka má vyříznuté pozadí (průhledné PNG)
     // false = běžná fotka; roztáhne se přes celou obálku
     fotkaVyriznuta: true,
+    // Doladění vyříznuté fotky (čísla jsou procenta šířky obálky):
+    fotkaSirka: 100, // jak je fotka široká; větší číslo = větší postava
+    fotkaShora: 19,  // jak daleko od horního okraje začíná; menší číslo = hlava víc přes titul
+    fotkaPosun: 2,   // posun do stran; záporné číslo = doleva
     pruh: "Satira · Stand-up · Podcast · Čtení · Všechno na jedné adrese", // pruh úplně nahoře
     kolecko: ["Nové", "čtení", "uvnitř"], // text v kolečku, max. 3 krátké řádky
     podtitul: "Komik, komentátor a moderátor", // drobný text pod obálkou

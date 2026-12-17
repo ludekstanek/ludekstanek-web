@@ -70,8 +70,8 @@ function obalka(ctx) {
         (t, i) =>
           `<li class="titulka titulka--${od + i + 1}${t.dlouhy ? " titulka--dlouha" : ""}">${a(
             t.url,
-            `<span class="titulka__rubrika">${e(t.rubrika)}</span><span class="titulka__text">${typo(t.text)}</span>${
-              t.pod ? `<span class="titulka__pod">${typo(t.pod)}</span>` : ""
+            `<span class="titulka__rubrika"><span>${e(t.rubrika)}</span></span><span class="titulka__text"><span>${typo(t.text)}</span></span>${
+              t.pod ? `<span class="titulka__pod"><span>${typo(t.pod)}</span></span>` : ""
             }`
           )}</li>`
       )
@@ -79,19 +79,23 @@ function obalka(ctx) {
 
   const kolecko = (o.kolecko || []).slice(0, 3);
   const portret = o.fotka
-    ? `<img class="portret__foto" src="${e(o.fotka)}" alt="Luděk Staněk">`
+    ? `<img class="portret__foto" src="${e(o.fotka)}" alt="Luděk Staněk" fetchpriority="high">`
     : `<svg class="portret__silueta" viewBox="0 0 400 660" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Dočasná silueta místo fotky">
         <defs><pattern id="rastr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="4.5" cy="4.5" r="3.2"/></pattern></defs>
         <g class="silueta__plna"><ellipse cx="200" cy="118" rx="70" ry="88"/><rect x="168" y="180" width="64" height="96" rx="26"/><path d="M22 660V372c0-70 50-112 178-112s178 42 178 112v288z"/></g>
         <g fill="url(#rastr)"><ellipse cx="222" cy="118" rx="70" ry="88"/><path d="M110 660V372c0-70 40-112 150-112s118 42 118 112v288z"/></g>
       </svg>
       <span class="portret__cedulka">Místo pro fotku</span>`;
-  const trida = o.fotka ? (o.fotkaVyriznuta === false ? " obal--foto obal--celofoto" : " obal--foto") : "";
+  const trida = o.fotka ? (o.fotkaVyriznuta === false ? " obal--foto obal--celofoto" : " obal--foto obal--vyrez") : "";
+  const cislo = (n, vychozi) => (Number.isFinite(Number(n)) ? Number(n) : vychozi);
+  const styl = o.fotka && o.fotkaVyriznuta !== false
+    ? ` style="--foto-sirka:${cislo(o.fotkaSirka, 92)}cqi;--foto-shora:${cislo(o.fotkaShora, 19)}cqi;--foto-posun:${cislo(o.fotkaPosun, 0)}cqi"`
+    : "";
   const plus = cfg.site.map((s) => a(s.url, e(s.nazev))).join("");
 
   return `<header class="pult" id="obalka">
   <div class="obal-ram">
-    <div class="obal${trida}">
+    <div class="obal${trida}"${styl}>
       ${o.pruh ? `<p class="obal__pruh">${typo(o.pruh)}</p>` : ""}
       <p class="obal__nad"><span class="obal__jmeno" aria-hidden="true">Luděk</span><span class="obal__udaje"><span data-mesic-rok>${e(ctx.vydaniText)}</span> · č. <span data-cislo>${e(ctx.cislo)}</span> · 0 Kč</span></p>
       <h1 class="titul"><span class="jen-ctecka">Luděk </span>Staněk</h1>
